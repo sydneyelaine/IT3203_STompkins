@@ -1,14 +1,14 @@
 <!-- Define document type and language -->
 <!DOCTYPE html>
 <html lang="en">
-<!-- Define header elememts. Keep header, footer, and navigation bar elements consistent on all pages-->
+<!-- Define header elements. Keep header, footer, and navigation bar elements consistent on all pages -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HTML Evolution - Self-Assessment Quiz</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<!--Define body elements-->
+<!-- Define body elements -->
 <body>
   <nav class="main-nav" aria-label="Main Navigation">
     <ul class="nav-list">
@@ -18,7 +18,7 @@
       <li><a href="concepts.html">Key Concepts</a></li>
       <li><a href="references.html">References</a></li>
       <li><a href="about.html">About Project</a></li>
-      <li><a href="quiz.html">Self-Assessment Quiz</a></li>
+      <li><a href="quiz.html" class="active">Self-Assessment Quiz</a></li>
     </ul>
   </nav>
 
@@ -26,9 +26,12 @@
     <h1>Self-Assessment Quiz</h1>
     <p>Test your knowledge of HTML Evolution, browser layout engines, WCAG accessibility rules, and AI Engine Optimization (AIEO). A score of <strong>70% (7/10)</strong> or higher is required to pass.</p>
 
-    <!-- Impliment 10-minute timer -->
-    <div class="timer-banner" role="status">
-      Time Remaining: <strong id="timer-display">10:00</strong>
+    <!-- Implement 10-minute timer and Start Quiz button -->
+    <div class="quiz-controls">
+      <div class="timer-banner" role="status">
+        Time Remaining: <strong id="timer-display">10:00</strong>
+      </div>
+      <button type="button" id="start-btn" class="btn btn-primary">Start Quiz</button>
     </div>
 
     <!-- Results summary box (Revealed after submission) -->
@@ -138,9 +141,11 @@
   </main>
 
   <footer id="main-footer">
-    <p>This website is a class project framework built for IT 3203. View the <a href="https://github.io" target="_blank" rel="noopener">official KSU IT 3203 Course Website</a>.</p>
+    <p>This website is a class project built for IT 3203. View the official 
+      <a href="https://github.io" target="_blank" rel="noopener noreferrer">KSU IT 3203 Course Website</a>.</p>
   </footer>
 
+  <!-- Link external JavaScript file -->
   <script src="quiz.js"></script>
 </body>
 </html>
