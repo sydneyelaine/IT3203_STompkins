@@ -210,6 +210,25 @@ img,
   font-weight: bold;
 }
 
+.quiz-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.quiz-controls .timer-banner {
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .quiz-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 .question-card {
   background-color: var(--bg-tint);
   border: 1px solid #e1eaf1;
