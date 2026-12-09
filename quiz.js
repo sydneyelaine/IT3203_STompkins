@@ -30,7 +30,7 @@ const QUIZ_DATA = {
     q6: {
       type: 'checkbox',
       correct: ['alt', 'labels', 'lang'],
-      answerText: 'Adding descriptive alt attributes, linking explicit <label> elements, and specifying document language'
+      answerText: 'Adding descriptive alt attributes, linking explicit &lt;label&gt; elements, and specifying document language'
     },
     q7: {
       type: 'checkbox',
@@ -45,7 +45,7 @@ const QUIZ_DATA = {
     q9: {
       type: 'radio',
       correct: 'a',
-      answerText: '<article>, <section>, and <footer>'
+      answerText: '&lt;article&gt;, &lt;section&gt;, and &lt;footer&gt;'
     },
     q10: {
       type: 'radio',
