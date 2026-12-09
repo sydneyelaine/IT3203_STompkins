@@ -58,6 +58,7 @@ const QUIZ_DATA = {
 let secondsRemaining = QUIZ_DATA.timeLimitSeconds;
 let timerInterval = null;
 let isSubmitted = false;
+let isStarted = false;
 
 // DOM references
 const quizForm = document.getElementById('quiz-form');
@@ -66,23 +67,52 @@ const resultsSummary = document.getElementById('results-summary');
 const passFailHeading = document.getElementById('pass-fail-heading');
 const totalScoreEl = document.getElementById('total-score');
 const timeSpentEl = document.getElementById('time-spent');
+const startBtn = document.getElementById('start-btn');
 const submitBtn = document.getElementById('submit-btn');
 const resetBtn = document.getElementById('reset-btn');
 const resetBtnTop = document.getElementById('reset-btn-top');
 
-//Formats seconds into MM:SS string
+// Formats seconds into MM:SS string
 function formatTime(totalSeconds) {
   const mins = Math.floor(totalSeconds / 60);
   const secs = totalSeconds % 60;
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-//Starts or restarts the 10-minute countdown timer
-function startTimer() {
+// Enables or disables all quiz inputs and the submit button
+function setQuizLocked(locked) {
+  quizForm.querySelectorAll('input').forEach(input => (input.disabled = locked));
+  submitBtn.disabled = locked;
+}
+
+// Initializes the quiz in a paused, ready-to-start state
+function initQuizState() {
   clearInterval(timerInterval);
+  isStarted = false;
+  isSubmitted = false;
   secondsRemaining = QUIZ_DATA.timeLimitSeconds;
   timerDisplay.textContent = formatTime(secondsRemaining);
   timerDisplay.parentElement.classList.remove('timer-urgent');
+
+  if (startBtn) {
+    startBtn.disabled = false;
+    startBtn.textContent = 'Start Quiz';
+  }
+
+  setQuizLocked(true);
+}
+
+// Starts the 10-minute countdown timer when the Start button is clicked
+function startQuiz() {
+  if (isStarted || isSubmitted) return;
+  isStarted = true;
+
+  if (startBtn) {
+    startBtn.disabled = true;
+    startBtn.textContent = 'Quiz In Progress';
+  }
+
+  setQuizLocked(false);
 
   timerInterval = setInterval(() => {
     secondsRemaining--;
@@ -99,9 +129,9 @@ function startTimer() {
   }, 1000);
 }
 
-// Evaluates user answers, applies color-coded states, and compiles summary results.
+// Evaluates user answers, applies color-coded states, and compiles summary results
 function gradeQuiz(timedOut = false) {
-  if (isSubmitted) return;
+  if (!isStarted || isSubmitted) return;
   isSubmitted = true;
   clearInterval(timerInterval);
 
@@ -138,9 +168,12 @@ function gradeQuiz(timedOut = false) {
     }
   }
 
-  // Disables form inputs after submission
-  quizForm.querySelectorAll('input').forEach(input => (input.disabled = true));
-  submitBtn.disabled = true;
+  // Disables form inputs and start button after submission
+  setQuizLocked(true);
+  if (startBtn) {
+    startBtn.disabled = true;
+    startBtn.textContent = 'Quiz Completed';
+  }
 
   // Calculate score percentage and time spent
   const percent = Math.round((score / totalQuestions) * 100);
@@ -161,14 +194,9 @@ function gradeQuiz(timedOut = false) {
   resultsSummary.scrollIntoView({ behavior: 'smooth' });
 }
 
-//Resets all form controls, feedback banners, colors, and restarts the timer.
-
+// Resets all form controls, feedback banners, colors, and returns to ready-to-start state
 function resetQuiz() {
-  isSubmitted = false;
   quizForm.reset();
-
-  quizForm.querySelectorAll('input').forEach(input => (input.disabled = false));
-  submitBtn.disabled = false;
 
   document.querySelectorAll('.question-card').forEach(card => {
     card.classList.remove('state-correct', 'state-incorrect');
@@ -181,17 +209,24 @@ function resetQuiz() {
   resultsSummary.classList.add('hidden');
   resultsSummary.classList.remove('panel-pass', 'panel-fail');
 
-  startTimer();
+  initQuizState();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // Event Listeners
+if (startBtn) {
+  startBtn.addEventListener('click', startQuiz);
+}
+
 quizForm.addEventListener('submit', (e) => {
   e.preventDefault();
   gradeQuiz(false);
 });
 
 resetBtn.addEventListener('click', resetQuiz);
-resetBtnTop.addEventListener('click', resetQuiz);
+if (resetBtnTop) {
+  resetBtnTop.addEventListener('click', resetQuiz);
+}
 
-document.addEventListener('DOMContentLoaded', startTimer);
+// Lock quiz and wait for Start button click on page load
+document.addEventListener('DOMContentLoaded', initQuizState);
