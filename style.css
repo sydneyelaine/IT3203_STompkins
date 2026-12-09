@@ -1,6 +1,13 @@
 /* Establish site style to match Dinky by using coordinating font
   and colors.*/
 
+/* Enforce border-box globally so padding and borders never cause horizontal overflow */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 /*Define root elements*/
 :root {
   --brand-dark: #222222;
@@ -30,6 +37,7 @@ body {
   background-color: var(--bg-page);
   color: var(--text-main);
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
 /* Define page typography */
@@ -104,6 +112,7 @@ strong {
 .container {
   display: grid;
   grid-template-columns: 1fr;
+  width: 92%;
   max-width: 820px;
   margin: 30px auto;
   padding: 30px 40px;
@@ -128,11 +137,19 @@ strong {
   color: var(--brand-blue);
 }
 
+/* Responsive wrapper to allow tables to scroll horizontally on narrow screens */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 25px 0;
+}
+
 /* Define table elements */
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 25px 0;
+  margin: 0;
   font-size: 0.95em;
 }
 
@@ -162,6 +179,7 @@ li {
   margin-bottom: 6px;
 }
 
+img,
 .responsive-img {
   max-width: 100%;
   height: auto;
@@ -212,9 +230,9 @@ li {
 /* Define radio and checkbox elements */
 fieldset.question-card label {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  padding: 6px 8px;
+  padding: 8px 10px;
   border-radius: 4px;
   cursor: pointer;
 }
@@ -226,15 +244,17 @@ fieldset.question-card label:hover {
 input[type="radio"],
 input[type="checkbox"] {
   accent-color: var(--brand-blue);
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
 }
 
 /* Define fill in the blank elements */
 input[type="text"] {
   width: 100%;
   max-width: 340px;
-  padding: 8px 12px;
+  padding: 10px 12px;
   border: 1px solid #cccccc;
   border-radius: 4px;
   font-size: 1em;
@@ -248,6 +268,7 @@ input[type="text"]:focus {
 /* Define quiz button elements */
 .form-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 20px;
 }
@@ -340,6 +361,7 @@ input[type="text"]:focus {
 
 /* Define footer elements */
 #main-footer {
+  width: 92%;
   max-width: 820px;
   margin: 20px auto 50px;
   padding: 15px 40px 0;
@@ -357,3 +379,110 @@ input[type="text"]:focus {
 #main-footer a:hover {
   text-decoration: underline;
 }
+
+/* Responsive design for tablets */
+@media (max-width: 768px) {
+  /* Reduce outer padding on main layout container and footer */
+  .container {
+    width: 94%;
+    margin: 20px auto;
+    padding: 22px 24px;
+  }
+
+  #main-footer {
+    width: 94%;
+    padding: 15px 24px 0;
+  }
+
+  /* Arrange navigation links into a balanced 2-column grid on tablets */
+  .nav-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .nav-list li a {
+    display: block;
+    text-align: center;
+    padding: 10px 12px;
+  }
+
+  /* Allow table cells to breathe while enabling horizontal scroll if needed */
+  th, td {
+    padding: 8px 10px;
+    font-size: 0.9em;
+  }
+}
+
+/* Responsive design for mobile phones. */
+@media (max-width: 480px) {
+  /* Scale typography down for small portrait screens */
+  h1 {
+    font-size: 1.55em;
+  }
+
+  h2 {
+    font-size: 1.25em;
+  }
+
+  /* Maximize readable screen width on smartphones */
+  .container {
+    width: 96%;
+    margin: 14px auto;
+    padding: 16px 15px;
+  }
+
+  .container-block,
+  .concept-block,
+  .question-card {
+    padding: 14px 14px;
+  }
+
+  #main-footer {
+    width: 96%;
+    padding: 12px 15px 0;
+    margin-bottom: 30px;
+  }
+
+  /* Stack site navigation into a single full-width column with 44px+ touch targets */
+  .main-nav {
+    padding: 10px 12px;
+  }
+
+  .nav-list {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .nav-list li a {
+    padding: 12px 14px;
+    font-size: 1em;
+  }
+
+  /* Make quiz timer, text inputs, and buttons full-width and thumb-friendly */
+  .timer-banner {
+    display: block;
+    text-align: center;
+  }
+
+  input[type="text"] {
+    max-width: 100%;
+    min-height: 44px;
+    font-size: 16px; /* Prevents automatic zoom on iOS Safari */
+  }
+
+  fieldset.question-card label {
+    padding: 10px 8px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    min-height: 46px;
+    text-align: center;
+  }
+}
+
